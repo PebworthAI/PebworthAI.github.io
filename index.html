@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pebworth</title>
+<meta name="description" content="Pebworth: independent engineering consultancy in computer vision, 3D sensing, applied AI and industrial automation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, exact, engineer-to-engineer; few words, no hype.
+   IDEA: a calibration sheet / lab bench print: ruled lines, measured marks.
+   PICTURE: a stereo camera pair projecting structured-light fringes onto a curved surface.
+   COLOUR and TYPE: stone ground, black ink, one brick accent; Schibsted Grotesk throughout.
+   LAYOUT: wordmark bar, hero with picture, ruled lists for services and work, calm one-column form. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#211e1b);
+  --ink:light-dark(#141210,#ece8e2);--mute:light-dark(#5b5650,#a39d95);
+  --rule:light-dark(#cfcac2,#38332e);--acc:#c8371e;--acc2:light-dark(#a82c16,#e3573d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fr{animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);flex-wrap:wrap}
+.mark{font-weight:700;font-size:22px;letter-spacing:-.01em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.mark i{display:inline-block;width:14px;height:14px;border:2px solid var(--acc);border-radius:50%;position:relative}
+.mark i::after{content:"";position:absolute;inset:3px;background:var(--acc);border-radius:50%}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+nav a{text-decoration:none;color:var(--mute);padding:8px 0}nav a:hover{color:var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:0 0 18px;text-wrap:balance;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:0 0 10px;text-wrap:balance;letter-spacing:-.01em}
+h3{font-size:18px;margin:0 0 4px;line-height:1.3}
+.lead{font-size:17px;max-width:56ch;color:var(--mute);margin:0 0 24px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;background:var(--acc);color:#fff;text-decoration:none;font-weight:500;border:0;border-radius:2px;font:inherit;font-weight:500;cursor:pointer}
+.btn:hover{background:var(--acc2)}.btn:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pic{background:var(--panel);border:1px solid var(--rule);aspect-ratio:5/4;position:relative}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{font-size:13px;color:var(--mute);margin-top:8px}
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(16px,4vw,56px);border-top:2px solid var(--ink);padding-top:22px}
+.sec-h p{color:var(--mute);margin:0;max-width:40ch}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:8px 28px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.list li:first-child{padding-top:0}
+.list p{margin:0;color:var(--mute)}
+.land{background:var(--ink);color:var(--bg)}
+.land .sec-h{border-top-color:var(--bg)}
+.land .sec-h p,.land .list p{color:light-dark(#bdb7ae,#5b5650)}
+.land .list li{border-bottom-color:light-dark(#3a3631,#cfcac2)}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+form{display:grid;gap:14px;max-width:560px}
+label{font-size:14px;font-weight:500;display:grid;gap:6px}
+input,textarea{font:inherit;font-size:16px;padding:11px 12px;background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:2px;min-height:44px;width:100%}
+textarea{min-height:150px;resize:vertical}
+.hp{position:absolute;left:-9999px}
+.msg{min-height:1.6em;font-size:15px}
+footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@keyframes drift{to{transform:translateX(-36px)}}
+.fr{animation:drift 6s linear infinite}
+@media(max-width:860px){.hero .wrap,.sec-h{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.list li{grid-template-columns:minmax(0,1fr)}nav{gap:14px;font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="mark" href="#top"><i></i>Pebworth</a>
+  <nav><a href="#services">Services</a><a href="#work">Work</a><a href="#land">Land &amp; nature</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="top">
+<section class="band hero"><div class="wrap">
+  <div>
+    <h1>Computer vision, 3D sensing and applied AI that hold up in the real world</h1>
+    <p class="lead">Pebworth is an independent engineering consultancy with more than thirty years of shipped vision systems. We take perception from first prototype to dependable product, on factory floors, in warehouses, in operating rooms and in the field.</p>
+    <a class="btn" href="#contact">Start a conversation</a>
+  </div>
+  <div>
+    <div class="pic">
+      <svg viewBox="0 0 500 400" role="img" aria-label="A stereo camera pair viewing structured-light fringes projected onto a curved surface">
+        <defs>
+          <clipPath id="surf"><path d="M40 330 C 120 210, 220 190, 300 230 S 440 300, 470 250 L 470 370 L 40 370 Z"/></clipPath>
+          <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8371e" stop-opacity=".0"/><stop offset="1" stop-color="#141210" stop-opacity=".25"/></linearGradient>
+        </defs>
+        <g stroke="currentColor" stroke-width="1" opacity=".35" style="color:var(--mute)">
+          <line x1="150" y1="70" x2="120" y2="285"/><line x1="150" y1="70" x2="300" y2="232"/><line x1="150" y1="70" x2="420" y2="282"/>
+          <line x1="350" y1="70" x2="120" y2="285"/><line x1="350" y1="70" x2="300" y2="232"/><line x1="350" y1="70" x2="420" y2="282"/>
+          <line x1="150" y1="70" x2="350" y2="70" stroke-dasharray="4 5"/>
+        </g>
+        <g clip-path="url(#surf)">
+          <rect x="40" y="180" width="440" height="200" fill="var(--bg)"/>
+          <g class="fr">
+            <g fill="#c8371e" opacity=".85">
+              <rect x="40" y="180" width="12" height="200"/><rect x="76" y="180" width="12" height="200"/><rect x="112" y="180" width="12" height="200"/><rect x="148" y="180" width="12" height="200"/><rect x="184" y="180" width="12" height="200"/><rect x="220" y="180" width="12" height="200"/><rect x="256" y="180" width="12" height="200"/><rect x="292" y="180" width="12" height="200"/><rect x="328" y="180" width="12" height="200"/><rect x="364" y="180" width="12" height="200"/><rect x="400" y="180" width="12" height="200"/><rect x="436" y="180" width="12" height="200"/><rect x="472" y="180" width="12" height="200"/><rect x="508" y="180" width="12" height="200"/>
+            </g>
+          </g>
+          <rect x="40" y="180" width="440" height="200" fill="url(#shade)"/>
+        </g>
+        <path d="M40 330 C 120 210, 220 190, 300 230 S 440 300, 470 250" fill="none" stroke="var(--ink)" stroke-width="2"/>
+        <g fill="var(--ink)">
+          <circle cx="120" cy="285" r="4"/><circle cx="300" cy="232" r="4"/><circle cx="420" cy="282" r="4"/>
+        </g>
+        <g fill="var(--panel)" stroke="var(--ink)" stroke-width="2">
+          <rect x="128" y="48" width="44" height="28" rx="3"/><rect x="328" y="48" width="44" height="28" rx="3"/>
+        </g>
+        <g fill="var(--ink)"><circle cx="150" cy="70" r="6"/><circle cx="350" cy="70" r="6"/></g>
+        <rect x="236" y="36" width="28" height="18" fill="#c8371e"/>
+        <g font-family="Schibsted Grotesk, sans-serif" font-size="13" fill="var(--mute)">
+          <text x="112" y="36">camera L</text><text x="330" y="36">camera R</text><text x="226" y="26">projector</text>
+          <text x="214" y="92">baseline</text>
+        </g>
+      </svg>
+    </div>
+    <div class="cap">Stereo cameras and a fringe projector recovering the shape of a curved surface.</div>
+  </div>
+</div></section>
+
+<section class="band" id="services"><div class="wrap">
+  <div class="sec-h">
+    <div><h2>Services</h2><p>Hands-on engineering, architecture and technical leadership, from a single study to a full product program.</p></div>
+    <ul class="list">
+      <li><h3>Machine vision and inspection</h3><p>Defect detection, metrology, identification and verification for semiconductors, electronics, aerospace and manufacturing lines, built to run at line rate.</p></li>
+      <li><h3>3D sensing and metrology</h3><p>Stereo, structured light and multi-camera systems; calibration, registration and optical tracking with known, tested accuracy.</p></li>
+      <li><h3>Applied AI and machine learning</h3><p>Classical vision and deep learning chosen on merit, with data strategy, validation and deployment to embedded and edge hardware.</p></li>
+      <li><h3>Robotics and automation</h3><p>Perception, path planning and real-time control for robot fleets, palletising, sorting and additive manufacturing.</p></li>
+      <li><h3>Regulated and safety-critical software</h3><p>Medical device software under IEC 62304, ISO 14971 and ISO 13485 design controls, ready for audit from day one.</p></li>
+      <li><h3>Technical due diligence</h3><p>Independent assessment of vision, AI and robotics ventures for investors and acquirers: what works, what is risky and what it will take.</p></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band" id="work"><div class="wrap">
+  <div class="sec-h">
+    <div><h2>Selected work</h2><p>More than thirty years of machine vision, 3D sensing, robotics and medical device software. Client names are kept confidential.</p></div>
+    <ul class="list">
+      <li><h3>Surgical robotics</h3><p>Software for a robotic-assisted knee replacement platform: infrared stereo tool tracking, real-time Linux control, and CT and X-ray analysis for implant sizing and placement. Deep learning segmentation and SLAM on endoscopic video. Design History File lead.</p></li>
+      <li><h3>Athlete 3D tracking</h3><p>Injury-analysis pipeline for a professional sports league: 32 synchronised cameras per stadium across six stadiums, CNN and transformer pose models, multi-player tracking and 3D skeletal reconstruction.</p></li>
+      <li><h3>Warehouse robotics</h3><p>Path planning and real-time control for a fleet of 200 storage-and-retrieval robots, tuned to 35,000 order-line picks a day. Earlier, a patented pallet-building algorithm, recognition of 10,000 product types on fast conveyors, and 3D case dimensioning.</p></li>
+      <li><h3>Metal additive manufacturing</h3><p>Control software, machine vision alignment and laser power calibration for metal 3D printers producing rocket engine components.</p></li>
+      <li><h3>Semiconductor and X-ray inspection</h3><p>X-ray metrology and defect detection for stacked memory chips, wafer and probe-mark inspection, and inkjet printhead inspection now checking every printhead of a leading manufacturer. Process variation cut from 74 to 5 microns.</p></li>
+      <li><h3>Industrial 3D and inspection</h3><p>A 3D scanner reaching 20-micron accuracy, multi-sensor X-ray camera calibration, aerospace part inspection, and ultrasound inspection of tank walls from a robotic crawler.</p></li>
+      <li><h3>Ophthalmic laser systems</h3><p>Led software for a laser system that reshapes an implanted lens after cataract surgery: optics algorithms, OCT image processing, laser scanner and stage control.</p></li>
+      <li><h3>Medical imaging and devices</h3><p>Automated microscopes and digital pathology (autofocus, cell segmentation, stitching), diagnostic image analysis, and control software for a Class II infusion pump.</p></li>
+      <li><h3>Automotive and consumer vision</h3><p>Embedded vehicle tracking for adaptive cruise and collision avoidance, and face and skin-tone analysis for an online shade finder.</p></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band land" id="land"><div class="wrap">
+  <div class="sec-h">
+    <div><h2>Vision for land and nature</h2><p>The same sensing that inspects a production line can read a field, a herd or a hedgerow. Multi-camera tracking built for athletes transfers to livestock; depth-camera dimensioning transfers to crops. We work with founders and farmers bringing perception to regenerative agriculture and nature recovery.</p></div>
+    <ul class="list">
+      <li><h3>Crop and soil monitoring</h3><p>Imaging and 3D sensing to measure plant growth, cover and soil structure, from handheld rigs to drones and tractors.</p></li>
+      <li><h3>Field robotics</h3><p>Perception for robotic weeding, harvesting and precision application that reduces chemical inputs.</p></li>
+      <li><h3>Livestock and welfare</h3><p>Non-contact measurement of body condition, gait and behaviour.</p></li>
+      <li><h3>Biodiversity measurement</h3><p>Camera-based species and habitat surveys that turn nature outcomes into verifiable data.</p></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap">
+  <div class="sec-h">
+    <div><h2>Contact</h2><p>Tell us a little about your project. We reply personally, usually within two working days.</p></div>
+    <form id="cf" action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <input type="hidden" name="access_key" value="WEB3FORMS_ACCESS_KEY">
+      <input type="hidden" name="subject" value="New enquiry from the Pebworth website">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label for="f-name">Name<input id="f-name" name="name" autocomplete="name" required></label>
+      <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+      <label for="f-org">Organisation (optional)<input id="f-org" name="organisation" autocomplete="organization"></label>
+      <label for="f-msg">Message<textarea id="f-msg" name="message" required></textarea></label>
+      <div><button class="btn" type="submit" id="f-send">Send message</button></div>
+      <div class="msg" id="f-out" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <span>© <span id="yr">2026</span> Pebworth LLC</span>
+  <span>Computer vision · 3D sensing · Applied AI · Industrial automation</span>
+</div></footer>
+
+<script>
+{
+  const yr=document.getElementById('yr');yr.textContent=new Date().getFullYear();
+  const f=document.getElementById('cf'),out=document.getElementById('f-out'),btn=document.getElementById('f-send');
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(!f.checkValidity()){out.textContent='Please fill in your name, a valid email and a message.';return}
+    if(f.access_key.value==='WEB3FORMS_ACCESS_KEY'){out.textContent='The contact form is being set up. Please check back shortly.';return}
+    btn.disabled=true;out.textContent='Sending…';
+    try{
+      const r=await fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)});
+      const j=await r.json();
+      if(r.ok&&j.success){f.reset();out.textContent='Thank you. Your message has been sent and we will be in touch.'}
+      else{out.textContent='Sorry, the message could not be sent. Please try again later.'}
+    }catch(err){out.textContent='Sorry, the message could not be sent. Please try again later.'}
+    btn.disabled=false;
+  });
+}
+</script>
+</body>
+</html>
