@@ -125,10 +125,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section class="band " id="air"><div class="wrap">
   <div class="sec-h">
-    <div><h2>First proven from the air</h2><p>Pebworth's founder did the original computer vision work at Mavrx, the California aerial-imagery company acquired by Taranis in 2018, training the models that detect crops and assess their health.</p><p class="src"><a href="https://www.taranis.com/newsroom/taranis-expands-its-aerial-imagery-platform-with-acquisition-of-mavrx/" target="_blank" rel="noopener">Read the acquisition announcement</a></p></div>
+    <div><h2>First proven from the air</h2><p>Starting in 2017, Pebworth's founder did the original computer vision work on plant stand counting for Mavrx, the California aerial-imagery company acquired by Taranis in 2018: image analysis that detects individual crop plants in aerial photographs and measures the health of a stand.</p><p class="src"><a href="https://www.taranis.com/newsroom/taranis-expands-its-aerial-imagery-platform-with-acquisition-of-mavrx/" target="_blank" rel="noopener">Read the acquisition announcement</a></p></div>
     <ul class="list">
-      <li><h3>Detecting the crop</h3><p>Models trained to find and identify crops in aerial images of working farms, turning photographs of a field into a map of what is growing where.</p></li>
-      <li><h3>Reading crop health</h3><p>Models trained to judge the health of a crop across each field, so a problem shows up as a place on a map that a grower can walk to, not as a surprise at harvest.</p></li>
+      <li><h3>Counting every plant</h3><p>Software that counts the corn plants that have emerged in a field from high-resolution aerial photographs, designed so it can be extended to other crops.</p></li>
+      <li><h3>Finding the rows</h3><p>Frequency analysis of each image finds the direction and spacing of the crop rows, and curve fitting then places every row to within a fraction of a pixel.</p></li>
+      <li><h3>Plant by plant</h3><p>Along each row the expected position of every plant is marked out and checked one by one: plant present, or gap.</p></li>
+      <li><h3>Working in real fields</h3><p>Built to give the same answer on light soil and on dark soil, and in the shadows cast by the plants themselves.</p></li>
+      <li><h3>From count to decision</h3><p>Plants per acre for each image and for the whole field, with the thinnest areas picked out so a grower knows where to walk.</p></li>
       <li><h3>Imagery at farm scale</h3><p>By the time of the acquisition, Mavrx imagery resolved 8 cm per pixel and was flown by a fleet of 60 planes across 30 US states, according to the Taranis announcement.</p></li>
       <li><h3>Why it matters now</h3><p>Cameras have become far cheaper since. Measurement that once needed an aircraft can now start with a drone, a camera on a tractor or a phone in a farmer's pocket.</p></li>
     </ul>
