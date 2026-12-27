@@ -4,56 +4,64 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pebworth</title>
-<meta name="description" content="Pebworth: independent engineering consultancy in computer vision, 3D sensing, applied AI and industrial automation.">
+<meta name="description" content="Pebworth: crop and soil intelligence for regenerative farming. AI that turns imagery from aircraft, drones, tractors and phones into measurements farmers can act on.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: quiet, exact, engineer-to-engineer; few words, no hype.
-   IDEA: a calibration sheet / lab bench print: ruled lines, measured marks.
-   PICTURE: a stereo camera pair projecting structured-light fringes onto a curved surface.
-   COLOUR and TYPE: stone ground, black ink, one brick accent; Schibsted Grotesk throughout.
-   LAYOUT: wordmark bar, hero with picture, ruled lists for services and work, calm one-column form. */
+/* VOICE: plain, grounded, farmer-readable; evidence over hype.
+   IDEA: an aerial survey sheet: fields from above, one overlaid with a health map.
+   PICTURE: patchwork of fields with a crop-health grid, a stressed patch ringed, a survey plane crossing.
+   COLOUR and TYPE: deep field green, chalk ground, wheat-gold accent; Schibsted Grotesk throughout.
+   LAYOUT: chalk header, deep green hero with the picture, ruled lists, one green evidence band, calm one-column form. */
 :root{color-scheme:light dark;
-  --bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#211e1b);
-  --ink:light-dark(#141210,#ece8e2);--mute:light-dark(#5b5650,#a39d95);
-  --rule:light-dark(#cfcac2,#38332e);--acc:#c8371e;--acc2:light-dark(#a82c16,#e3573d)}
+  --bg:light-dark(#f4f1e6,#0f1712);--panel:light-dark(#ffffff,#18241c);--alt:light-dark(#e9e6d6,#131e17);
+  --ink:light-dark(#14201a,#e9eee6);--mute:light-dark(#4f5b53,#a3b3a7);
+  --rule:light-dark(#d2cfbd,#2b3a30);--deep:light-dark(#173a2a,#12301f);--gold:#e2b23c;
+  --focus:light-dark(#173a2a,#e2b23c);--on:#f1f4ea;--onm:#bccbbe}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fr{animation:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);flex-wrap:wrap}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;padding:12px max(5vw,16px);flex-wrap:wrap}
 .mark{font-weight:700;font-size:22px;letter-spacing:-.01em;text-decoration:none;display:flex;align-items:center;gap:10px}
-.mark i{display:inline-block;width:14px;height:14px;border:2px solid var(--acc);border-radius:50%;position:relative}
-.mark i::after{content:"";position:absolute;inset:3px;background:var(--acc);border-radius:50%}
-nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+.mark i{display:grid;place-items:center;width:26px;height:26px;background:#173a2a;color:#f4f1e6;font-style:normal;font-size:17px;line-height:1;border-radius:3px;border-left:4px solid var(--gold)}
+nav{display:flex;gap:4px 18px;flex-wrap:wrap;font-size:15px}
 nav a{text-decoration:none;color:var(--mute);padding:8px 0}nav a:hover{color:var(--ink)}
+.hero{background:var(--deep);color:var(--on)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
-h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:0 0 18px;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;margin:0 0 18px;text-wrap:balance;letter-spacing:-.02em}
 h2{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:0 0 10px;text-wrap:balance;letter-spacing:-.01em}
 h3{font-size:18px;margin:0 0 4px;line-height:1.3}
-.lead{font-size:17px;max-width:56ch;color:var(--mute);margin:0 0 24px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;background:var(--acc);color:#fff;text-decoration:none;font-weight:500;border:0;border-radius:2px;font:inherit;font-weight:500;cursor:pointer}
-.btn:hover{background:var(--acc2)}.btn:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.pic{background:var(--panel);border:1px solid var(--rule);aspect-ratio:5/4;position:relative}
-.pic svg{position:absolute;inset:0;width:100%;height:100%}
-.cap{font-size:13px;color:var(--mute);margin-top:8px}
+.lead{font-size:17px;max-width:56ch;color:var(--onm);margin:0 0 24px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;background:var(--gold);color:#14201a;text-decoration:none;border:0;border-radius:2px;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{background:#efc558}.btn:disabled{opacity:.6}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.hero a:focus-visible{outline-color:var(--gold)}
+.pic{aspect-ratio:520/420;position:relative;border-radius:3px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.pic svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+@keyframes fly{from{transform:translate(-40px,210px)}to{transform:translate(960px,210px)}}
+.fly{transform:translate(330px,210px);animation:fly 11s linear infinite}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fly{animation:none}}
+.cap{font-size:13px;color:var(--onm);margin-top:10px;display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap}
+.key{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.key i{display:inline-block;width:84px;height:10px;border-radius:2px;background:linear-gradient(90deg,#9a5a22,#e2b23c,#9cc56a,#2f7d4f)}
 .sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(16px,4vw,56px);border-top:2px solid var(--ink);padding-top:22px}
-.sec-h p{color:var(--mute);margin:0;max-width:40ch}
+.sec-h>div>p{color:var(--mute);margin:0 0 10px;max-width:44ch}
+.src a{color:var(--ink);font-weight:500;text-underline-offset:3px}
 .list{list-style:none;margin:0;padding:0}
 .list li{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:8px 28px;padding:16px 0;border-bottom:1px solid var(--rule)}
 .list li:first-child{padding-top:0}
 .list p{margin:0;color:var(--mute)}
-.land{background:var(--ink);color:var(--bg)}
-.land .sec-h{border-top-color:var(--bg)}
-.land .sec-h p,.land .list p{color:light-dark(#bdb7ae,#5b5650)}
-.land .list li{border-bottom-color:light-dark(#3a3631,#cfcac2)}
-.note{font-size:13px;color:var(--mute);margin-top:14px}
+.alt{background:var(--alt)}
+.land{background:var(--deep);color:var(--on)}
+.land .sec-h{border-top-color:var(--on)}
+.land .sec-h>div>p,.land .list p{color:var(--onm)}
+.land .list li{border-bottom-color:#345644}
 form{display:grid;gap:14px;max-width:560px}
 label{font-size:14px;font-weight:500;display:grid;gap:6px}
 input,textarea{font:inherit;font-size:16px;padding:11px 12px;background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:2px;min-height:44px;width:100%}
@@ -62,118 +70,129 @@ textarea{min-height:150px;resize:vertical}
 .msg{min-height:1.6em;font-size:15px}
 footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@keyframes drift{to{transform:translateX(-36px)}}
-.fr{animation:drift 6s linear infinite}
 @media(max-width:860px){.hero .wrap,.sec-h{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.list li{grid-template-columns:minmax(0,1fr)}nav{gap:14px;font-size:14px}}
+@media(max-width:600px){.list li{grid-template-columns:minmax(0,1fr)}nav{gap:2px 14px;font-size:14px}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <a class="mark" href="#top"><i></i>Pebworth</a>
-  <nav><a href="#services">Services</a><a href="#work">Work</a><a href="#land">Land &amp; nature</a><a href="#contact">Contact</a></nav>
+  <a class="mark" href="#top"><i>P</i>Pebworth</a>
+  <nav><a href="#air">From the air</a><a href="#building">What we build</a><a href="#evidence">Evidence</a><a href="#engineering">Engineering</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <main id="top">
 <section class="band hero"><div class="wrap">
   <div>
-    <h1>Computer vision, 3D sensing and applied AI that hold up in the real world</h1>
-    <p class="lead">Pebworth is an independent engineering consultancy with more than thirty years of shipped vision systems. We take perception from first prototype to dependable product, on factory floors, in warehouses, in operating rooms and in the field.</p>
-    <a class="btn" href="#contact">Start a conversation</a>
+    <h1>Crop and soil health, measured from the air and from the ground</h1>
+    <p class="lead">Pebworth builds AI that reads imagery from aircraft, drones, tractors and phones, and turns it into measurements a farmer can act on: what is growing where, how healthy it is, and how the land is changing from season to season.</p>
+    <a class="btn" href="#contact">Talk to us about a pilot</a>
   </div>
   <div>
     <div class="pic">
-      <svg viewBox="0 0 500 400" role="img" aria-label="A stereo camera pair viewing structured-light fringes projected onto a curved surface">
-        <defs>
-          <clipPath id="surf"><path d="M40 330 C 120 210, 220 190, 300 230 S 440 300, 470 250 L 470 370 L 40 370 Z"/></clipPath>
-          <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8371e" stop-opacity=".0"/><stop offset="1" stop-color="#141210" stop-opacity=".25"/></linearGradient>
-        </defs>
-        <g stroke="currentColor" stroke-width="1" opacity=".35" style="color:var(--mute)">
-          <line x1="150" y1="70" x2="120" y2="285"/><line x1="150" y1="70" x2="300" y2="232"/><line x1="150" y1="70" x2="420" y2="282"/>
-          <line x1="350" y1="70" x2="120" y2="285"/><line x1="350" y1="70" x2="300" y2="232"/><line x1="350" y1="70" x2="420" y2="282"/>
-          <line x1="150" y1="70" x2="350" y2="70" stroke-dasharray="4 5"/>
-        </g>
-        <g clip-path="url(#surf)">
-          <rect x="40" y="180" width="440" height="200" fill="var(--bg)"/>
-          <g class="fr">
-            <g fill="#c8371e" opacity=".85">
-              <rect x="40" y="180" width="12" height="200"/><rect x="76" y="180" width="12" height="200"/><rect x="112" y="180" width="12" height="200"/><rect x="148" y="180" width="12" height="200"/><rect x="184" y="180" width="12" height="200"/><rect x="220" y="180" width="12" height="200"/><rect x="256" y="180" width="12" height="200"/><rect x="292" y="180" width="12" height="200"/><rect x="328" y="180" width="12" height="200"/><rect x="364" y="180" width="12" height="200"/><rect x="400" y="180" width="12" height="200"/><rect x="436" y="180" width="12" height="200"/><rect x="472" y="180" width="12" height="200"/><rect x="508" y="180" width="12" height="200"/>
-            </g>
-          </g>
-          <rect x="40" y="180" width="440" height="200" fill="url(#shade)"/>
-        </g>
-        <path d="M40 330 C 120 210, 220 190, 300 230 S 440 300, 470 250" fill="none" stroke="var(--ink)" stroke-width="2"/>
-        <g fill="var(--ink)">
-          <circle cx="120" cy="285" r="4"/><circle cx="300" cy="232" r="4"/><circle cx="420" cy="282" r="4"/>
-        </g>
-        <g fill="var(--panel)" stroke="var(--ink)" stroke-width="2">
-          <rect x="128" y="48" width="44" height="28" rx="3"/><rect x="328" y="48" width="44" height="28" rx="3"/>
-        </g>
-        <g fill="var(--ink)"><circle cx="150" cy="70" r="6"/><circle cx="350" cy="70" r="6"/></g>
-        <rect x="236" y="36" width="28" height="18" fill="#c8371e"/>
-        <g font-family="Schibsted Grotesk, sans-serif" font-size="13" fill="var(--mute)">
-          <text x="112" y="36">camera L</text><text x="330" y="36">camera R</text><text x="226" y="26">projector</text>
-          <text x="214" y="92">baseline</text>
-        </g>
-      </svg>
+      <svg viewBox="0 0 520 420" role="img" aria-label="Fields seen from the air. One field is overlaid with a crop-health map that shows a stressed patch.">
+<defs>
+<clipPath id="fc"><polygon points="150,120 390,100 410,300 170,320"/></clipPath>
+<pattern id="rw" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-6)"><rect width="7" height="7" fill="#d9b44a"/><rect width="7" height="1.6" fill="#c39b34"/></pattern>
+<pattern id="rs" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(84)"><rect width="8" height="8" fill="#6b4a33"/><rect width="8" height="2.2" fill="#57392a"/></pattern>
+<pattern id="ry" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(88)"><rect width="9" height="9" fill="#7a5a3c"/><rect width="9" height="4.5" fill="#86b36a"/></pattern>
+<linearGradient id="tr" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".26"/></linearGradient>
+</defs>
+<rect width="520" height="420" fill="#143524"/>
+<polygon points="16,16 250,16 244,88 140,110 16,112" fill="url(#rw)"/>
+<polygon points="260,16 504,16 504,150 404,150 398,92 258,86" fill="#5f9e62"/>
+<polygon points="420,160 504,160 504,404 430,404" fill="url(#ry)"/>
+<polygon points="16,122 140,122 160,330 16,330" fill="url(#rs)"/>
+<polygon points="16,340 420,312 422,404 16,404" fill="#4f8f58"/>
+<path d="M16,374 C120,352 220,398 330,368 S470,382 504,352" fill="none" stroke="#8fd0e0" stroke-width="5" stroke-linecap="round"/>
+<g fill="#0f2a1c"><circle cx="252" cy="52" r="6"/><circle cx="254" cy="72" r="5"/><circle cx="412" cy="156" r="6"/><circle cx="416" cy="230" r="5"/><circle cx="420" cy="290" r="6"/><circle cx="148" cy="180" r="5"/><circle cx="154" cy="250" r="6"/><circle cx="90" cy="335" r="5"/><circle cx="260" cy="324" r="6"/><circle cx="330" cy="318" r="5"/><circle cx="80" cy="117" r="5"/><circle cx="196" cy="102" r="5"/><circle cx="330" cy="92" r="6"/></g>
+<g clip-path="url(#fc)"><rect x="146" y="96" width="11" height="11" fill="#6da65e"/><rect x="158" y="96" width="11" height="11" fill="#509357"/><rect x="170" y="96" width="11" height="11" fill="#408853"/><rect x="182" y="96" width="11" height="11" fill="#468c55"/><rect x="194" y="96" width="11" height="11" fill="#569759"/><rect x="206" y="96" width="11" height="11" fill="#5f9d5b"/><rect x="218" y="96" width="11" height="11" fill="#5a995a"/><rect x="230" y="96" width="11" height="11" fill="#549558"/><rect x="242" y="96" width="11" height="11" fill="#5b9a5a"/><rect x="254" y="96" width="11" height="11" fill="#6da65e"/><rect x="266" y="96" width="11" height="11" fill="#78ad61"/><rect x="278" y="96" width="11" height="11" fill="#6da65e"/><rect x="290" y="96" width="11" height="11" fill="#519457"/><rect x="302" y="96" width="11" height="11" fill="#3a8452"/><rect x="314" y="96" width="11" height="11" fill="#3c8652"/><rect x="326" y="96" width="11" height="11" fill="#559658"/><rect x="338" y="96" width="11" height="11" fill="#70a85f"/><rect x="350" y="96" width="11" height="11" fill="#76ac61"/><rect x="362" y="96" width="11" height="11" fill="#6aa45e"/><rect x="374" y="96" width="11" height="11" fill="#5d9b5a"/><rect x="386" y="96" width="11" height="11" fill="#5d9b5a"/><rect x="398" y="96" width="11" height="11" fill="#65a15c"/><rect x="410" y="96" width="11" height="11" fill="#66a15d"/><rect x="146" y="108" width="11" height="11" fill="#5b9a5a"/><rect x="158" y="108" width="11" height="11" fill="#408853"/><rect x="170" y="108" width="11" height="11" fill="#358151"/><rect x="182" y="108" width="11" height="11" fill="#468c55"/><rect x="194" y="108" width="11" height="11" fill="#639f5c"/><rect x="206" y="108" width="11" height="11" fill="#75ab60"/><rect x="218" y="108" width="11" height="11" fill="#70a85f"/><rect x="230" y="108" width="11" height="11" fill="#609d5b"/><rect x="242" y="108" width="11" height="11" fill="#579759"/><rect x="254" y="108" width="11" height="11" fill="#5b9a5a"/><rect x="266" y="108" width="11" height="11" fill="#629e5c"/><rect x="278" y="108" width="11" height="11" fill="#5c9b5a"/><rect x="290" y="108" width="11" height="11" fill="#4b8f56"/><rect x="302" y="108" width="11" height="11" fill="#408853"/><rect x="314" y="108" width="11" height="11" fill="#4f9257"/><rect x="326" y="108" width="11" height="11" fill="#74ab60"/><rect x="338" y="108" width="11" height="11" fill="#94c068"/><rect x="350" y="108" width="11" height="11" fill="#94c068"/><rect x="362" y="108" width="11" height="11" fill="#77ac61"/><rect x="374" y="108" width="11" height="11" fill="#559658"/><rect x="386" y="108" width="11" height="11" fill="#488d55"/><rect x="398" y="108" width="11" height="11" fill="#4f9257"/><rect x="410" y="108" width="11" height="11" fill="#5a995a"/><rect x="146" y="120" width="11" height="11" fill="#539558"/><rect x="158" y="120" width="11" height="11" fill="#458b54"/><rect x="170" y="120" width="11" height="11" fill="#448b54"/><rect x="182" y="120" width="11" height="11" fill="#589859"/><rect x="194" y="120" width="11" height="11" fill="#74aa60"/><rect x="206" y="120" width="11" height="11" fill="#80b263"/><rect x="218" y="120" width="11" height="11" fill="#71a95f"/><rect x="230" y="120" width="11" height="11" fill="#549658"/><rect x="242" y="120" width="11" height="11" fill="#418954"/><rect x="254" y="120" width="11" height="11" fill="#458b54"/><rect x="266" y="120" width="11" height="11" fill="#549658"/><rect x="278" y="120" width="11" height="11" fill="#5e9c5b"/><rect x="290" y="120" width="11" height="11" fill="#5c9b5a"/><rect x="302" y="120" width="11" height="11" fill="#5c9b5a"/><rect x="314" y="120" width="11" height="11" fill="#71a95f"/><rect x="326" y="120" width="11" height="11" fill="#9bc46a"/><rect x="338" y="120" width="11" height="11" fill="#b2bf5b"/><rect x="350" y="120" width="11" height="11" fill="#aac161"/><rect x="362" y="120" width="11" height="11" fill="#7eb163"/><rect x="374" y="120" width="11" height="11" fill="#4e9257"/><rect x="386" y="120" width="11" height="11" fill="#3e8753"/><rect x="398" y="120" width="11" height="11" fill="#4d9157"/><rect x="410" y="120" width="11" height="11" fill="#66a15d"/><rect x="146" y="132" width="11" height="11" fill="#639f5c"/><rect x="158" y="132" width="11" height="11" fill="#5c9b5a"/><rect x="170" y="132" width="11" height="11" fill="#589859"/><rect x="182" y="132" width="11" height="11" fill="#619e5b"/><rect x="194" y="132" width="11" height="11" fill="#70a85f"/><rect x="206" y="132" width="11" height="11" fill="#73aa60"/><rect x="218" y="132" width="11" height="11" fill="#609d5b"/><rect x="230" y="132" width="11" height="11" fill="#438a54"/><rect x="242" y="132" width="11" height="11" fill="#358151"/><rect x="254" y="132" width="11" height="11" fill="#428a54"/><rect x="266" y="132" width="11" height="11" fill="#5f9c5b"/><rect x="278" y="132" width="11" height="11" fill="#73aa60"/><rect x="290" y="132" width="11" height="11" fill="#75ab60"/><rect x="302" y="132" width="11" height="11" fill="#72aa60"/><rect x="314" y="132" width="11" height="11" fill="#85b664"/><rect x="326" y="132" width="11" height="11" fill="#aec05e"/><rect x="338" y="132" width="11" height="11" fill="#cab84c"/><rect x="350" y="132" width="11" height="11" fill="#c2bb51"/><rect x="362" y="132" width="11" height="11" fill="#96c169"/><rect x="374" y="132" width="11" height="11" fill="#5f9d5b"/><rect x="386" y="132" width="11" height="11" fill="#4d9156"/><rect x="398" y="132" width="11" height="11" fill="#5f9d5b"/><rect x="410" y="132" width="11" height="11" fill="#79ae61"/><rect x="146" y="144" width="11" height="11" fill="#79ae61"/><rect x="158" y="144" width="11" height="11" fill="#6ca55e"/><rect x="170" y="144" width="11" height="11" fill="#599959"/><rect x="182" y="144" width="11" height="11" fill="#539558"/><rect x="194" y="144" width="11" height="11" fill="#5a995a"/><rect x="206" y="144" width="11" height="11" fill="#5f9c5b"/><rect x="218" y="144" width="11" height="11" fill="#569759"/><rect x="230" y="144" width="11" height="11" fill="#468c55"/><rect x="242" y="144" width="11" height="11" fill="#428a54"/><rect x="254" y="144" width="11" height="11" fill="#549558"/><rect x="266" y="144" width="11" height="11" fill="#70a85f"/><rect x="278" y="144" width="11" height="11" fill="#81b363"/><rect x="290" y="144" width="11" height="11" fill="#7aaf62"/><rect x="302" y="144" width="11" height="11" fill="#6ea75f"/><rect x="314" y="144" width="11" height="11" fill="#7eb163"/><rect x="326" y="144" width="11" height="11" fill="#aec05e"/><rect x="338" y="144" width="11" height="11" fill="#d7b543"/><rect x="350" y="144" width="11" height="11" fill="#d8b543"/><rect x="362" y="144" width="11" height="11" fill="#b1bf5c"/><rect x="374" y="144" width="11" height="11" fill="#7eb162"/><rect x="386" y="144" width="11" height="11" fill="#64a05c"/><rect x="398" y="144" width="11" height="11" fill="#6ba45e"/><rect x="410" y="144" width="11" height="11" fill="#79ae61"/><rect x="146" y="156" width="11" height="11" fill="#7cb062"/><rect x="158" y="156" width="11" height="11" fill="#64a05c"/><rect x="170" y="156" width="11" height="11" fill="#478d55"/><rect x="182" y="156" width="11" height="11" fill="#3d8653"/><rect x="194" y="156" width="11" height="11" fill="#4a8f56"/><rect x="206" y="156" width="11" height="11" fill="#5d9b5a"/><rect x="218" y="156" width="11" height="11" fill="#65a05c"/><rect x="230" y="156" width="11" height="11" fill="#5f9c5b"/><rect x="242" y="156" width="11" height="11" fill="#599959"/><rect x="254" y="156" width="11" height="11" fill="#619e5b"/><rect x="266" y="156" width="11" height="11" fill="#70a85f"/><rect x="278" y="156" width="11" height="11" fill="#76ac61"/><rect x="290" y="156" width="11" height="11" fill="#69a35d"/><rect x="302" y="156" width="11" height="11" fill="#5a995a"/><rect x="314" y="156" width="11" height="11" fill="#69a45d"/><rect x="326" y="156" width="11" height="11" fill="#a1c467"/><rect x="338" y="156" width="11" height="11" fill="#cfb748"/><rect x="350" y="156" width="11" height="11" fill="#dab441"/><rect x="362" y="156" width="11" height="11" fill="#bbbd56"/><rect x="374" y="156" width="11" height="11" fill="#8ab966"/><rect x="386" y="156" width="11" height="11" fill="#65a15c"/><rect x="398" y="156" width="11" height="11" fill="#5e9c5b"/><rect x="410" y="156" width="11" height="11" fill="#63a05c"/><rect x="146" y="168" width="11" height="11" fill="#6aa45e"/><rect x="158" y="168" width="11" height="11" fill="#529458"/><rect x="170" y="168" width="11" height="11" fill="#3c8552"/><rect x="182" y="168" width="11" height="11" fill="#3b8552"/><rect x="194" y="168" width="11" height="11" fill="#549558"/><rect x="206" y="168" width="11" height="11" fill="#73aa60"/><rect x="218" y="168" width="11" height="11" fill="#80b363"/><rect x="230" y="168" width="11" height="11" fill="#76ac61"/><rect x="242" y="168" width="11" height="11" fill="#629f5c"/><rect x="254" y="168" width="11" height="11" fill="#599959"/><rect x="266" y="168" width="11" height="11" fill="#5d9b5a"/><rect x="278" y="168" width="11" height="11" fill="#619e5b"/><rect x="290" y="168" width="11" height="11" fill="#5b9a5a"/><rect x="302" y="168" width="11" height="11" fill="#539558"/><rect x="314" y="168" width="11" height="11" fill="#609d5b"/><rect x="326" y="168" width="11" height="11" fill="#8dbb66"/><rect x="338" y="168" width="11" height="11" fill="#b6be59"/><rect x="350" y="168" width="11" height="11" fill="#c1bb52"/><rect x="362" y="168" width="11" height="11" fill="#a8c262"/><rect x="374" y="168" width="11" height="11" fill="#75ac60"/><rect x="386" y="168" width="11" height="11" fill="#4e9257"/><rect x="398" y="168" width="11" height="11" fill="#458c54"/><rect x="410" y="168" width="11" height="11" fill="#519357"/><rect x="146" y="180" width="11" height="11" fill="#5c9a5a"/><rect x="158" y="180" width="11" height="11" fill="#539558"/><rect x="170" y="180" width="11" height="11" fill="#498e56"/><rect x="182" y="180" width="11" height="11" fill="#519457"/><rect x="194" y="180" width="11" height="11" fill="#6da65e"/><rect x="206" y="180" width="11" height="11" fill="#8ab966"/><rect x="218" y="180" width="11" height="11" fill="#92be67"/><rect x="230" y="180" width="11" height="11" fill="#7db062"/><rect x="242" y="180" width="11" height="11" fill="#5d9b5a"/><rect x="254" y="180" width="11" height="11" fill="#4b8f56"/><rect x="266" y="180" width="11" height="11" fill="#4f9257"/><rect x="278" y="180" width="11" height="11" fill="#5d9c5b"/><rect x="290" y="180" width="11" height="11" fill="#65a05c"/><rect x="302" y="180" width="11" height="11" fill="#629f5c"/><rect x="314" y="180" width="11" height="11" fill="#64a05c"/><rect x="326" y="180" width="11" height="11" fill="#78ad61"/><rect x="338" y="180" width="11" height="11" fill="#92be67"/><rect x="350" y="180" width="11" height="11" fill="#98c269"/><rect x="362" y="180" width="11" height="11" fill="#7fb263"/><rect x="374" y="180" width="11" height="11" fill="#569759"/><rect x="386" y="180" width="11" height="11" fill="#3a8452"/><rect x="398" y="180" width="11" height="11" fill="#3c8652"/><rect x="410" y="180" width="11" height="11" fill="#559658"/><rect x="146" y="192" width="11" height="11" fill="#64a05c"/><rect x="158" y="192" width="11" height="11" fill="#69a45d"/><rect x="170" y="192" width="11" height="11" fill="#65a15c"/><rect x="182" y="192" width="11" height="11" fill="#6aa45e"/><rect x="194" y="192" width="11" height="11" fill="#7eb162"/><rect x="206" y="192" width="11" height="11" fill="#95c068"/><rect x="218" y="192" width="11" height="11" fill="#99c369"/><rect x="230" y="192" width="11" height="11" fill="#84b564"/><rect x="242" y="192" width="11" height="11" fill="#65a15c"/><rect x="254" y="192" width="11" height="11" fill="#559658"/><rect x="266" y="192" width="11" height="11" fill="#5e9c5b"/><rect x="278" y="192" width="11" height="11" fill="#73aa60"/><rect x="290" y="192" width="11" height="11" fill="#7db062"/><rect x="302" y="192" width="11" height="11" fill="#73aa60"/><rect x="314" y="192" width="11" height="11" fill="#639f5c"/><rect x="326" y="192" width="11" height="11" fill="#5d9b5a"/><rect x="338" y="192" width="11" height="11" fill="#64a05c"/><rect x="350" y="192" width="11" height="11" fill="#6aa45e"/><rect x="362" y="192" width="11" height="11" fill="#609d5b"/><rect x="374" y="192" width="11" height="11" fill="#4c9056"/><rect x="386" y="192" width="11" height="11" fill="#408853"/><rect x="398" y="192" width="11" height="11" fill="#4b8f56"/><rect x="410" y="192" width="11" height="11" fill="#67a25d"/><rect x="146" y="204" width="11" height="11" fill="#7aaf62"/><rect x="158" y="204" width="11" height="11" fill="#80b263"/><rect x="170" y="204" width="11" height="11" fill="#76ac60"/><rect x="182" y="204" width="11" height="11" fill="#71a95f"/><rect x="194" y="204" width="11" height="11" fill="#81b363"/><rect x="206" y="204" width="11" height="11" fill="#9dc569"/><rect x="218" y="204" width="11" height="11" fill="#abc160"/><rect x="230" y="204" width="11" height="11" fill="#a6c263"/><rect x="242" y="204" width="11" height="11" fill="#92be67"/><rect x="254" y="204" width="11" height="11" fill="#80b263"/><rect x="266" y="204" width="11" height="11" fill="#81b363"/><rect x="278" y="204" width="11" height="11" fill="#8bba66"/><rect x="290" y="204" width="11" height="11" fill="#88b865"/><rect x="302" y="204" width="11" height="11" fill="#71a85f"/><rect x="314" y="204" width="11" height="11" fill="#519458"/><rect x="326" y="204" width="11" height="11" fill="#408953"/><rect x="338" y="204" width="11" height="11" fill="#478d55"/><rect x="350" y="204" width="11" height="11" fill="#589859"/><rect x="362" y="204" width="11" height="11" fill="#629e5c"/><rect x="374" y="204" width="11" height="11" fill="#5d9b5a"/><rect x="386" y="204" width="11" height="11" fill="#569659"/><rect x="398" y="204" width="11" height="11" fill="#5b9a5a"/><rect x="410" y="204" width="11" height="11" fill="#6ca55e"/><rect x="146" y="216" width="11" height="11" fill="#82b463"/><rect x="158" y="216" width="11" height="11" fill="#80b363"/><rect x="170" y="216" width="11" height="11" fill="#72a95f"/><rect x="182" y="216" width="11" height="11" fill="#6fa75f"/><rect x="194" y="216" width="11" height="11" fill="#8cba66"/><rect x="206" y="216" width="11" height="11" fill="#b6be59"/><rect x="218" y="216" width="11" height="11" fill="#d6b544"/><rect x="230" y="216" width="11" height="11" fill="#dcb440"/><rect x="242" y="216" width="11" height="11" fill="#c9b94c"/><rect x="254" y="216" width="11" height="11" fill="#afc05e"/><rect x="266" y="216" width="11" height="11" fill="#9cc56a"/><rect x="278" y="216" width="11" height="11" fill="#8fbc67"/><rect x="290" y="216" width="11" height="11" fill="#7eb163"/><rect x="302" y="216" width="11" height="11" fill="#609e5b"/><rect x="314" y="216" width="11" height="11" fill="#428954"/><rect x="326" y="216" width="11" height="11" fill="#368251"/><rect x="338" y="216" width="11" height="11" fill="#478d55"/><rect x="350" y="216" width="11" height="11" fill="#64a05c"/><rect x="362" y="216" width="11" height="11" fill="#76ac61"/><rect x="374" y="216" width="11" height="11" fill="#71a95f"/><rect x="386" y="216" width="11" height="11" fill="#609e5b"/><rect x="398" y="216" width="11" height="11" fill="#569759"/><rect x="410" y="216" width="11" height="11" fill="#599959"/><rect x="146" y="228" width="11" height="11" fill="#72a960"/><rect x="158" y="228" width="11" height="11" fill="#71a95f"/><rect x="170" y="228" width="11" height="11" fill="#6ca55e"/><rect x="182" y="228" width="11" height="11" fill="#7aaf62"/><rect x="194" y="228" width="11" height="11" fill="#a8c262"/><rect x="206" y="228" width="11" height="11" fill="#e0b33e"/><rect x="218" y="228" width="11" height="11" fill="#bd852f"/><rect x="230" y="228" width="11" height="11" fill="#b77d2c"/><rect x="242" y="228" width="11" height="11" fill="#d19e36"/><rect x="254" y="228" width="11" height="11" fill="#c6ba4e"/><rect x="266" y="228" width="11" height="11" fill="#9fc468"/><rect x="278" y="228" width="11" height="11" fill="#83b464"/><rect x="290" y="228" width="11" height="11" fill="#70a85f"/><rect x="302" y="228" width="11" height="11" fill="#5c9b5a"/><rect x="314" y="228" width="11" height="11" fill="#498e55"/><rect x="326" y="228" width="11" height="11" fill="#468c55"/><rect x="338" y="228" width="11" height="11" fill="#589859"/><rect x="350" y="228" width="11" height="11" fill="#74aa60"/><rect x="362" y="228" width="11" height="11" fill="#80b263"/><rect x="374" y="228" width="11" height="11" fill="#71a95f"/><rect x="386" y="228" width="11" height="11" fill="#549558"/><rect x="398" y="228" width="11" height="11" fill="#408853"/><rect x="410" y="228" width="11" height="11" fill="#438a54"/><rect x="146" y="240" width="11" height="11" fill="#5e9c5b"/><rect x="158" y="240" width="11" height="11" fill="#6ba55e"/><rect x="170" y="240" width="11" height="11" fill="#78ad61"/><rect x="182" y="240" width="11" height="11" fill="#97c169"/><rect x="194" y="240" width="11" height="11" fill="#c5ba4f"/><rect x="206" y="240" width="11" height="11" fill="#c89233"/><rect x="218" y="240" width="11" height="11" fill="#a26425"/><rect x="230" y="240" width="11" height="11" fill="#a16325"/><rect x="242" y="240" width="11" height="11" fill="#c68f32"/><rect x="254" y="240" width="11" height="11" fill="#c8b94d"/><rect x="266" y="240" width="11" height="11" fill="#99c369"/><rect x="278" y="240" width="11" height="11" fill="#7db162"/><rect x="290" y="240" width="11" height="11" fill="#76ac60"/><rect x="302" y="240" width="11" height="11" fill="#6ea65f"/><rect x="314" y="240" width="11" height="11" fill="#619e5b"/><rect x="326" y="240" width="11" height="11" fill="#59995a"/><rect x="338" y="240" width="11" height="11" fill="#619e5b"/><rect x="350" y="240" width="11" height="11" fill="#6fa75f"/><rect x="362" y="240" width="11" height="11" fill="#72a95f"/><rect x="374" y="240" width="11" height="11" fill="#5f9d5b"/><rect x="386" y="240" width="11" height="11" fill="#438a54"/><rect x="398" y="240" width="11" height="11" fill="#358151"/><rect x="410" y="240" width="11" height="11" fill="#428a54"/><rect x="146" y="252" width="11" height="11" fill="#5e9c5b"/><rect x="158" y="252" width="11" height="11" fill="#7aaf62"/><rect x="170" y="252" width="11" height="11" fill="#90bd67"/><rect x="182" y="252" width="11" height="11" fill="#a8c262"/><rect x="194" y="252" width="11" height="11" fill="#cdb84a"/><rect x="206" y="252" width="11" height="11" fill="#cb9634"/><rect x="218" y="252" width="11" height="11" fill="#ad7129"/><rect x="230" y="252" width="11" height="11" fill="#ae7229"/><rect x="242" y="252" width="11" height="11" fill="#d09c36"/><rect x="254" y="252" width="11" height="11" fill="#c1bb52"/><rect x="266" y="252" width="11" height="11" fill="#99c369"/><rect x="278" y="252" width="11" height="11" fill="#88b865"/><rect x="290" y="252" width="11" height="11" fill="#89b865"/><rect x="302" y="252" width="11" height="11" fill="#83b564"/><rect x="314" y="252" width="11" height="11" fill="#6fa85f"/><rect x="326" y="252" width="11" height="11" fill="#59995a"/><rect x="338" y="252" width="11" height="11" fill="#519457"/><rect x="350" y="252" width="11" height="11" fill="#579859"/><rect x="362" y="252" width="11" height="11" fill="#5d9b5a"/><rect x="374" y="252" width="11" height="11" fill="#569759"/><rect x="386" y="252" width="11" height="11" fill="#478d55"/><rect x="398" y="252" width="11" height="11" fill="#438a54"/><rect x="410" y="252" width="11" height="11" fill="#549558"/><rect x="146" y="264" width="11" height="11" fill="#6fa75f"/><rect x="158" y="264" width="11" height="11" fill="#8cba66"/><rect x="170" y="264" width="11" height="11" fill="#99c369"/><rect x="182" y="264" width="11" height="11" fill="#a0c467"/><rect x="194" y="264" width="11" height="11" fill="#b4bf5a"/><rect x="206" y="264" width="11" height="11" fill="#d6b544"/><rect x="218" y="264" width="11" height="11" fill="#d19d36"/><rect x="230" y="264" width="11" height="11" fill="#cb9634"/><rect x="242" y="264" width="11" height="11" fill="#e1b13c"/><rect x="254" y="264" width="11" height="11" fill="#bbbc55"/><rect x="266" y="264" width="11" height="11" fill="#9ec569"/><rect x="278" y="264" width="11" height="11" fill="#91be67"/><rect x="290" y="264" width="11" height="11" fill="#90bd67"/><rect x="302" y="264" width="11" height="11" fill="#83b564"/><rect x="314" y="264" width="11" height="11" fill="#66a15d"/><rect x="326" y="264" width="11" height="11" fill="#478d55"/><rect x="338" y="264" width="11" height="11" fill="#3b8552"/><rect x="350" y="264" width="11" height="11" fill="#488d55"/><rect x="362" y="264" width="11" height="11" fill="#5b9a5a"/><rect x="374" y="264" width="11" height="11" fill="#64a05c"/><rect x="386" y="264" width="11" height="11" fill="#5e9c5b"/><rect x="398" y="264" width="11" height="11" fill="#589859"/><rect x="410" y="264" width="11" height="11" fill="#5f9c5b"/><rect x="146" y="276" width="11" height="11" fill="#77ad61"/><rect x="158" y="276" width="11" height="11" fill="#87b765"/><rect x="170" y="276" width="11" height="11" fill="#85b664"/><rect x="182" y="276" width="11" height="11" fill="#7eb163"/><rect x="194" y="276" width="11" height="11" fill="#8ab965"/><rect x="206" y="276" width="11" height="11" fill="#aac161"/><rect x="218" y="276" width="11" height="11" fill="#ccb84a"/><rect x="230" y="276" width="11" height="11" fill="#ddb33f"/><rect x="242" y="276" width="11" height="11" fill="#d1b747"/><rect x="254" y="276" width="11" height="11" fill="#b3bf5b"/><rect x="266" y="276" width="11" height="11" fill="#95c068"/><rect x="278" y="276" width="11" height="11" fill="#83b564"/><rect x="290" y="276" width="11" height="11" fill="#7cb062"/><rect x="302" y="276" width="11" height="11" fill="#6ea75f"/><rect x="314" y="276" width="11" height="11" fill="#549558"/><rect x="326" y="276" width="11" height="11" fill="#3b8552"/><rect x="338" y="276" width="11" height="11" fill="#398451"/><rect x="350" y="276" width="11" height="11" fill="#509357"/><rect x="362" y="276" width="11" height="11" fill="#6da65e"/><rect x="374" y="276" width="11" height="11" fill="#7aae61"/><rect x="386" y="276" width="11" height="11" fill="#6fa75f"/><rect x="398" y="276" width="11" height="11" fill="#5b9a5a"/><rect x="410" y="276" width="11" height="11" fill="#529458"/><rect x="146" y="288" width="11" height="11" fill="#67a25d"/><rect x="158" y="288" width="11" height="11" fill="#6fa75f"/><rect x="170" y="288" width="11" height="11" fill="#6aa45e"/><rect x="182" y="288" width="11" height="11" fill="#629e5c"/><rect x="194" y="288" width="11" height="11" fill="#6aa45e"/><rect x="206" y="288" width="11" height="11" fill="#8dbb66"/><rect x="218" y="288" width="11" height="11" fill="#b2bf5c"/><rect x="230" y="288" width="11" height="11" fill="#c4ba50"/><rect x="242" y="288" width="11" height="11" fill="#babd56"/><rect x="254" y="288" width="11" height="11" fill="#9cc56a"/><rect x="266" y="288" width="11" height="11" fill="#74ab60"/><rect x="278" y="288" width="11" height="11" fill="#619e5b"/><rect x="290" y="288" width="11" height="11" fill="#609d5b"/><rect x="302" y="288" width="11" height="11" fill="#5e9c5b"/><rect x="314" y="288" width="11" height="11" fill="#539558"/><rect x="326" y="288" width="11" height="11" fill="#488d55"/><rect x="338" y="288" width="11" height="11" fill="#4b9056"/><rect x="350" y="288" width="11" height="11" fill="#619e5b"/><rect x="362" y="288" width="11" height="11" fill="#7aae61"/><rect x="374" y="288" width="11" height="11" fill="#7db162"/><rect x="386" y="288" width="11" height="11" fill="#68a35d"/><rect x="398" y="288" width="11" height="11" fill="#4a8f56"/><rect x="410" y="288" width="11" height="11" fill="#3c8652"/><rect x="146" y="300" width="11" height="11" fill="#4e9157"/><rect x="158" y="300" width="11" height="11" fill="#5c9b5a"/><rect x="170" y="300" width="11" height="11" fill="#629f5c"/><rect x="182" y="300" width="11" height="11" fill="#619e5b"/><rect x="194" y="300" width="11" height="11" fill="#67a25d"/><rect x="206" y="300" width="11" height="11" fill="#7eb163"/><rect x="218" y="300" width="11" height="11" fill="#9dc56a"/><rect x="230" y="300" width="11" height="11" fill="#a7c263"/><rect x="242" y="300" width="11" height="11" fill="#99c369"/><rect x="254" y="300" width="11" height="11" fill="#71a95f"/><rect x="266" y="300" width="11" height="11" fill="#4e9257"/><rect x="278" y="300" width="11" height="11" fill="#468c55"/><rect x="290" y="300" width="11" height="11" fill="#559658"/><rect x="302" y="300" width="11" height="11" fill="#66a15d"/><rect x="314" y="300" width="11" height="11" fill="#68a35d"/><rect x="326" y="300" width="11" height="11" fill="#5f9d5b"/><rect x="338" y="300" width="11" height="11" fill="#5a9a5a"/><rect x="350" y="300" width="11" height="11" fill="#629f5c"/><rect x="362" y="300" width="11" height="11" fill="#6ea75f"/><rect x="374" y="300" width="11" height="11" fill="#6ba55e"/><rect x="386" y="300" width="11" height="11" fill="#569759"/><rect x="398" y="300" width="11" height="11" fill="#3d8652"/><rect x="410" y="300" width="11" height="11" fill="#378251"/><rect x="146" y="312" width="11" height="11" fill="#478d55"/><rect x="158" y="312" width="11" height="11" fill="#619e5c"/><rect x="170" y="312" width="11" height="11" fill="#72a95f"/><rect x="182" y="312" width="11" height="11" fill="#70a85f"/><rect x="194" y="312" width="11" height="11" fill="#69a35d"/><rect x="206" y="312" width="11" height="11" fill="#6ca55e"/><rect x="218" y="312" width="11" height="11" fill="#78ad61"/><rect x="230" y="312" width="11" height="11" fill="#7eb163"/><rect x="242" y="312" width="11" height="11" fill="#70a85f"/><rect x="254" y="312" width="11" height="11" fill="#549558"/><rect x="266" y="312" width="11" height="11" fill="#418953"/><rect x="278" y="312" width="11" height="11" fill="#478d55"/><rect x="290" y="312" width="11" height="11" fill="#629e5c"/><rect x="302" y="312" width="11" height="11" fill="#79ae61"/><rect x="314" y="312" width="11" height="11" fill="#7aaf62"/><rect x="326" y="312" width="11" height="11" fill="#67a25d"/><rect x="338" y="312" width="11" height="11" fill="#529458"/><rect x="350" y="312" width="11" height="11" fill="#4e9157"/><rect x="362" y="312" width="11" height="11" fill="#569759"/><rect x="374" y="312" width="11" height="11" fill="#5b9a5a"/><rect x="386" y="312" width="11" height="11" fill="#539558"/><rect x="398" y="312" width="11" height="11" fill="#478d55"/><rect x="410" y="312" width="11" height="11" fill="#488e55"/><rect x="146" y="324" width="11" height="11" fill="#559658"/><rect x="158" y="324" width="11" height="11" fill="#73aa60"/><rect x="170" y="324" width="11" height="11" fill="#80b363"/><rect x="182" y="324" width="11" height="11" fill="#74aa60"/><rect x="194" y="324" width="11" height="11" fill="#5c9b5a"/><rect x="206" y="324" width="11" height="11" fill="#4e9257"/><rect x="218" y="324" width="11" height="11" fill="#549558"/><rect x="230" y="324" width="11" height="11" fill="#5f9d5b"/><rect x="242" y="324" width="11" height="11" fill="#619e5b"/><rect x="254" y="324" width="11" height="11" fill="#569759"/><rect x="266" y="324" width="11" height="11" fill="#4e9257"/><rect x="278" y="324" width="11" height="11" fill="#579859"/><rect x="290" y="324" width="11" height="11" fill="#6ea65f"/><rect x="302" y="324" width="11" height="11" fill="#7db162"/><rect x="314" y="324" width="11" height="11" fill="#75ab60"/><rect x="326" y="324" width="11" height="11" fill="#589859"/><rect x="338" y="324" width="11" height="11" fill="#3e8753"/><rect x="350" y="324" width="11" height="11" fill="#3b8552"/><rect x="362" y="324" width="11" height="11" fill="#4d9156"/><rect x="374" y="324" width="11" height="11" fill="#619e5b"/><rect x="386" y="324" width="11" height="11" fill="#67a25d"/><rect x="398" y="324" width="11" height="11" fill="#5f9d5b"/><rect x="410" y="324" width="11" height="11" fill="#5a995a"/></g>
+<polygon points="150,120 390,100 410,300 170,320" fill="none" stroke="#f4f1e6" stroke-width="2"/>
+<circle cx="232" cy="252" r="40" fill="none" stroke="#f4f1e6" stroke-width="2" stroke-dasharray="5 5"/>
+<g class="fly"><rect x="-420" y="-52" width="420" height="104" fill="url(#tr)"/>
+<g transform="translate(9,11)" fill="#000" opacity=".28"><path d="M-18,0 L10,-3.5 Q20,0 10,3.5 Z"/><path d="M-2,0 L-9,-18 L-3,-18 L7,0 L-3,18 L-9,18 Z"/></g>
+<g fill="#f4f1e6"><path d="M-18,0 L10,-3.5 Q20,0 10,3.5 Z"/><path d="M-2,0 L-9,-18 L-3,-18 L7,0 L-3,18 L-9,18 Z"/><path d="M-15,0 L-20,-7 L-16,-7 L-11,0 L-16,7 L-20,7 Z"/></g></g>
+<g stroke="#f4f1e6" stroke-width="1.5"><line x1="110" y1="66" x2="186" y2="128"/><line x1="100" y1="232" x2="194" y2="248"/></g>
+<g font-family="Schibsted Grotesk, system-ui, sans-serif" font-size="17" font-weight="500">
+<rect x="24" y="34" width="158" height="32" rx="2" fill="#f4f1e6"/><text x="35" y="56" fill="#14201a">Crop-health map</text>
+<rect x="20" y="200" width="134" height="32" rx="2" fill="#f4f1e6"/><text x="31" y="222" fill="#14201a">Stressed patch</text>
+</g></svg>
     </div>
-    <div class="cap">Stereo cameras and a fringe projector recovering the shape of a curved surface.</div>
+    <div class="cap"><span>Illustration: fields from the air, one mapped for crop health.</span><span class="key">Stressed<i></i>Healthy</span></div>
   </div>
 </div></section>
 
-<section class="band" id="services"><div class="wrap">
+<section class="band " id="air"><div class="wrap">
   <div class="sec-h">
-    <div><h2>Services</h2><p>Hands-on engineering, architecture and technical leadership, from a single study to a full product program.</p></div>
+    <div><h2>First proven from the air</h2><p>Pebworth's founder did the original computer vision work at Mavrx, the California aerial-imagery company acquired by Taranis in 2018, training the models that detect crops and assess their health.</p><p class="src"><a href="https://www.taranis.com/newsroom/taranis-expands-its-aerial-imagery-platform-with-acquisition-of-mavrx/" target="_blank" rel="noopener">Read the acquisition announcement</a></p></div>
     <ul class="list">
-      <li><h3>Machine vision and inspection</h3><p>Defect detection, metrology, identification and verification for semiconductors, electronics, aerospace and manufacturing lines, built to run at line rate.</p></li>
-      <li><h3>3D sensing and metrology</h3><p>Stereo, structured light and multi-camera systems; calibration, registration and optical tracking with known, tested accuracy.</p></li>
-      <li><h3>Applied AI and machine learning</h3><p>Classical vision and deep learning chosen on merit, with data strategy, validation and deployment to embedded and edge hardware.</p></li>
-      <li><h3>Robotics and automation</h3><p>Perception, path planning and real-time control for robot fleets, palletising, sorting and additive manufacturing.</p></li>
-      <li><h3>Regulated and safety-critical software</h3><p>Medical device software under IEC 62304, ISO 14971 and ISO 13485 design controls, ready for audit from day one.</p></li>
-      <li><h3>Technical due diligence</h3><p>Independent assessment of vision, AI and robotics ventures for investors and acquirers: what works, what is risky and what it will take.</p></li>
+      <li><h3>Detecting the crop</h3><p>Models trained to find and identify crops in aerial images of working farms, turning photographs of a field into a map of what is growing where.</p></li>
+      <li><h3>Reading crop health</h3><p>Models trained to judge the health of a crop across each field, so a problem shows up as a place on a map that a grower can walk to, not as a surprise at harvest.</p></li>
+      <li><h3>Imagery at farm scale</h3><p>By the time of the acquisition, Mavrx imagery resolved 8 cm per pixel and was flown by a fleet of 60 planes across 30 US states, according to the Taranis announcement.</p></li>
+      <li><h3>Why it matters now</h3><p>Cameras have become far cheaper since. Measurement that once needed an aircraft can now start with a drone, a camera on a tractor or a phone in a farmer's pocket.</p></li>
     </ul>
   </div>
 </div></section>
 
-<section class="band" id="work"><div class="wrap">
+<section class="band alt" id="building"><div class="wrap">
   <div class="sec-h">
-    <div><h2>Selected work</h2><p>More than thirty years of machine vision, 3D sensing, robotics and medical device software. Client names are kept confidential.</p></div>
+    <div><h2>What we are building</h2><p>Measurement tools for farms moving to regenerative practice. Pebworth is at an early stage in agriculture, and we are looking for farms, estates and agronomists to pilot with.</p></div>
     <ul class="list">
-      <li><h3>Surgical robotics</h3><p>Software for a robotic-assisted knee replacement platform: infrared stereo tool tracking, real-time Linux control, and CT and X-ray analysis for implant sizing and placement. Deep learning segmentation and SLAM on endoscopic video. Design History File lead.</p></li>
-      <li><h3>Athlete 3D tracking</h3><p>Injury-analysis pipeline for a professional sports league: 32 synchronised cameras per stadium across six stadiums, CNN and transformer pose models, multi-player tracking and 3D skeletal reconstruction.</p></li>
-      <li><h3>Warehouse robotics</h3><p>Path planning and real-time control for a fleet of 200 storage-and-retrieval robots, tuned to 35,000 order-line picks a day. Earlier, a patented pallet-building algorithm, recognition of 10,000 product types on fast conveyors, and 3D case dimensioning.</p></li>
-      <li><h3>Metal additive manufacturing</h3><p>Control software, machine vision alignment and laser power calibration for metal 3D printers producing rocket engine components.</p></li>
-      <li><h3>Semiconductor and X-ray inspection</h3><p>X-ray metrology and defect detection for stacked memory chips, wafer and probe-mark inspection, and inkjet printhead inspection now checking every printhead of a leading manufacturer. Process variation cut from 74 to 5 microns.</p></li>
-      <li><h3>Industrial 3D and inspection</h3><p>A 3D scanner reaching 20-micron accuracy, multi-sensor X-ray camera calibration, aerospace part inspection, and ultrasound inspection of tank walls from a robotic crawler.</p></li>
-      <li><h3>Ophthalmic laser systems</h3><p>Led software for a laser system that reshapes an implanted lens after cataract surgery: optics algorithms, OCT image processing, laser scanner and stage control.</p></li>
-      <li><h3>Medical imaging and devices</h3><p>Automated microscopes and digital pathology (autofocus, cell segmentation, stitching), diagnostic image analysis, and control software for a Class II infusion pump.</p></li>
-      <li><h3>Automotive and consumer vision</h3><p>Embedded vehicle tracking for adaptive cruise and collision avoidance, and face and skin-tone analysis for an online shade finder.</p></li>
+      <li><h3>Soil and water</h3><p>Tracking ground cover, bare soil, standing water and erosion through the season from repeat imagery, so that soil recovery can be seen and shown.</p></li>
+      <li><h3>Crop health and quality</h3><p>Plant-level measurement of vigor, stress and disease, as groundwork for rewarding the quality of food and not only its tonnage.</p></li>
+      <li><h3>Habitat and biodiversity</h3><p>Camera-based surveys of hedgerows, field margins and species that turn nature outcomes into evidence a buyer, lender or scheme can check.</p></li>
+      <li><h3>Livestock and welfare</h3><p>Non-contact measurement of body condition, gait and behavior, using multi-camera tracking methods first built for athletes.</p></li>
+      <li><h3>Field robotics</h3><p>Perception for robotic weeding and precision application that reduces chemical inputs.</p></li>
+      <li><h3>Made to fit the farm</h3><p>Designed to run on the cameras, phones and machinery a farm already has, with results a grower can read without training.</p></li>
     </ul>
   </div>
 </div></section>
 
-<section class="band land" id="land"><div class="wrap">
+<section class="band " id="who"><div class="wrap">
   <div class="sec-h">
-    <div><h2>Vision for land and nature</h2><p>The same sensing that inspects a production line can read a field, a herd or a hedgerow. Multi-camera tracking built for athletes transfers to livestock; depth-camera dimensioning transfers to crops. We work with founders and farmers bringing perception to regenerative agriculture and nature recovery.</p></div>
+    <div><h2>Who we work with</h2><p>Hands-on engineering and independent advice, from a first trial on one field to a full product.</p></div>
     <ul class="list">
-      <li><h3>Crop and soil monitoring</h3><p>Imaging and 3D sensing to measure plant growth, cover and soil structure, from handheld rigs to drones and tractors.</p></li>
-      <li><h3>Field robotics</h3><p>Perception for robotic weeding, harvesting and precision application that reduces chemical inputs.</p></li>
-      <li><h3>Livestock and welfare</h3><p>Non-contact measurement of body condition, gait and behaviour.</p></li>
-      <li><h3>Biodiversity measurement</h3><p>Camera-based species and habitat surveys that turn nature outcomes into verifiable data.</p></li>
+      <li><h3>Farmers and landowners</h3><p>Pilots that measure what is changing on your land, with results you keep.</p></li>
+      <li><h3>Agritech and nature-tech founders</h3><p>Computer vision and AI engineering from first prototype to dependable product.</p></li>
+      <li><h3>Investors</h3><p>Independent technical due diligence on ventures that rely on imaging, sensing or AI: what works, what is risky and what it will take.</p></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band land" id="evidence"><div class="wrap">
+  <div class="sec-h">
+    <div><h2>Soil, food and health deserve the same standard of evidence</h2><p>Pebworth's founder studied medicine as well as computer engineering, and has spent years building software for regulated medical devices.</p></div>
+    <ul class="list">
+      <li><h3>Measured, not claimed</h3><p>Every number we report comes with how it was measured and how accurate it is.</p></li>
+      <li><h3>Medical-grade rigor</h3><p>Experience with medical device standards (IEC 62304, ISO 14971, ISO 13485) and audits shapes how we validate models before anyone relies on them.</p></li>
+      <li><h3>Imaging for health</h3><p>A background in digital pathology, automated microscopy and diagnostic image analysis, skills that carry over to measuring the quality of what a farm grows.</p></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band " id="engineering"><div class="wrap">
+  <div class="sec-h">
+    <div><h2>The engineering behind it</h2><p>More than thirty years of vision systems shipped into factories, warehouses and operating rooms. Other client names are kept confidential.</p></div>
+    <ul class="list">
+      <li><h3>Precision measurement</h3><p>A 3D scanner accurate to 20 microns, and inspection systems that cut process variation from 74 to 5 microns.</p></li>
+      <li><h3>Depth cameras at speed</h3><p>3D dimensioning and recognition of 10,000 product types on fast conveyors, the basis for measuring plants and produce on the move.</p></li>
+      <li><h3>Multi-camera 3D tracking</h3><p>An injury-analysis pipeline tracking athletes in 3D from 32 camera feeds across six stadiums, a method that transfers to livestock.</p></li>
+      <li><h3>Robot fleets</h3><p>Path planning and real-time control for 200 warehouse robots, and a patented pallet-building algorithm.</p></li>
+      <li><h3>Surgical robotics and medical devices</h3><p>Tool tracking for robotic knee replacement, deep learning and 3D mapping on endoscopic video, and control software for a Class II device.</p></li>
+      <li><h3>Inspection in hard conditions</h3><p>X-ray, ultrasound and low-contrast defect detection for semiconductors, aerospace parts and storage tanks.</p></li>
     </ul>
   </div>
 </div></section>
 
 <section class="band" id="contact"><div class="wrap">
   <div class="sec-h">
-    <div><h2>Contact</h2><p>Tell us a little about your project. We reply personally, usually within two working days.</p></div>
+    <div><h2>Contact</h2><p>Tell us about your land or your project. We reply personally, usually within two working days.</p></div>
     <form id="cf" action="https://api.web3forms.com/submit" method="POST" novalidate>
       <input type="hidden" name="access_key" value="953bee4c-03eb-4618-948b-b9b1bd9b0461">
       <input type="hidden" name="subject" value="New enquiry from the Pebworth website">
       <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label for="f-name">Name<input id="f-name" name="name" autocomplete="name" required></label>
       <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
-      <label for="f-org">Organisation (optional)<input id="f-org" name="organisation" autocomplete="organization"></label>
+      <label for="f-org">Farm or organization (optional)<input id="f-org" name="organisation" autocomplete="organization"></label>
       <label for="f-msg">Message<textarea id="f-msg" name="message" required></textarea></label>
       <div><button class="btn" type="submit" id="f-send">Send message</button></div>
       <div class="msg" id="f-out" role="status" aria-live="polite"></div>
@@ -184,7 +203,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <footer class="band"><div class="wrap">
   <span>© <span id="yr">2026</span> Pebworth LLC</span>
-  <span>Computer vision · 3D sensing · Applied AI · Industrial automation</span>
+  <span>Crop intelligence · Soil health · Biodiversity measurement · Field robotics</span>
 </div></footer>
 
 <script>
